@@ -1,0 +1,76 @@
+<!-- Navbar -->
+<nav class="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between font-sans sticky top-0 z-50">
+
+  <!-- Left Side: Logo & Brand -->
+  <div class="flex items-center gap-4">
+    <!-- Logo Icon -->
+    <div class="w-10 h-10 bg-[#FF6B00] rounded-xl flex items-center justify-center text-white shadow-sm">
+      <span class="material-symbols-outlined text-2xl">bar_chart</span>
+    </div>
+    <!-- Brand Text -->
+    <span class="text-2xl font-bold text-gray-800 tracking-tight">Coppola</span>
+  </div>
+
+  <!-- Center: Navigation Links -->
+  <div class="hidden md:flex items-center gap-1">
+
+    @for (ruta of rutas; track $index) {
+    <a routerLink="{{ruta.url}}" routerLinkActive="text-[#FF6B00] bg-orange-50"
+      class="flex items-center gap-2 px-4 py-2 rounded-lg text-gray-500 hover:text-[#FF6B00] hover:bg-orange-50 font-medium transition-all duration-200 group">
+      <span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">{{ruta.icon}}</span>
+      <span>{{ruta.name}}</span>
+    </a>
+    }
+  </div>
+
+  <!-- Right Side: Search, Actions, Profile -->
+  <div class="flex items-center gap-4 lg:gap-8">
+
+    <!-- Search Bar -->
+    <!-- <div class="relative hidden lg:block group">
+      <input type="text" placeholder="Buscar..."
+        class="bg-[#F3F4F6] rounded-full py-2.5 pl-12 pr-4 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]/20 focus:bg-white w-64 transition-all duration-300" />
+      <span
+        class="material-symbols-outlined absolute left-4 top-2.5 text-gray-400 group-focus-within:text-[#FF6B00] transition-colors text-xl">search</span>
+    </div> -->
+
+    <!-- Icons Actions -->
+    <!-- <div class="flex items-center gap-2 border-r border-gray-200 pr-4 lg:pr-8">
+      <button
+        class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 hover:text-[#FF6B00] transition-colors relative">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+      </button>
+      <button
+        class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 hover:text-[#FF6B00] transition-colors">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div> -->
+
+    <!-- User Profile -->
+    <div class="flex items-center gap-3">
+      <div
+        class="w-11 h-11 rounded-full bg-[#1F4B3F] text-white flex items-center justify-center font-bold text-lg shadow-sm">
+        {{logo}}
+      </div>
+      <div class="hidden xl:block leading-tight">
+        <div class="font-bold text-gray-900 text-sm">{{name}}</div>
+        <button (click)="close()"
+          class="text-xs text-gray-400 hover:text-red-500 transition-colors font-medium flex items-center gap-1">
+          Cerrar sesión
+        </button>
+      </div>
+      <!-- Mobile Logout (only visible when sidebar logic is not enough, straightforward fallback) -->
+      <button (click)="close()" class="xl:hidden ml-2 text-gray-400 hover:text-red-500">
+        <span class="material-symbols-outlined">logout</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content Area -->
+<div class="min-h-[calc(100vh-88px)] bg-[#F8F9FA] p-8">
+  <div class="max-w-7xl mx-auto">
+    <router-outlet></router-outlet>
+  </div>
+</div>
