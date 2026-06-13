@@ -2,7 +2,6 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-card-inventory',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './card-inventory.html',
   styleUrl: './card-inventory.css',
