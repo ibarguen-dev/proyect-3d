@@ -1,0 +1,9 @@
+export interface productSave {
+    name: string,
+    price: number,
+    stock: number,
+    description: string,
+    categoryId: string,
+    cost: number,
+    profit: number
+}

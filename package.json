@@ -1,6 +1,6 @@
 {
   "name": "inventario",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -17,10 +17,12 @@
     "@angular/forms": "^22.0.0",
     "@angular/platform-browser": "^22.0.0",
     "@angular/router": "^22.0.0",
+    "@sweetalert2/ngx-sweetalert2": "^15.0.0",
     "crypto-js": "^4.2.0",
     "dotenv": "^17.4.2",
     "ngx-cookie-service": "^22.0.0",
     "rxjs": "~7.8.0",
+    "sweetalert2": "^11.26.25",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
@@ -36,5 +38,8 @@
     "tailwindcss": "^4.1.12",
     "typescript": "~6.0.2",
     "vitest": "^4.0.8"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
   }
 }

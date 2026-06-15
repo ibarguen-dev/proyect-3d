@@ -61,27 +61,27 @@ export const routes: Routes = [
             //         (m) => m.ClientModalComponent
             //       ),
             //   },
-            //   {
-            //     path: 'inventory-save',
-            //     loadComponent: () =>
-            //       import(
-            //         './features/inventory/components/save-inventory/save-inventory.component'
-            //       ).then((m) => m.SaveInventoryComponent),
-            //   },
-            //   {
-            //     path: 'inventory-edit/:id',
-            //     loadComponent: () =>
-            //       import(
-            //         './features/inventory/components/save-inventory/save-inventory.component'
-            //       ).then((m) => m.SaveInventoryComponent),
-            //   },
-            //   {
-            //     path: 'inventory-view/:id',
-            //     loadComponent: () =>
-            //       import(
-            //         './features/inventory/components/save-inventory/save-inventory.component'
-            //       ).then((m) => m.SaveInventoryComponent),
-            //   },
+            {
+                path: 'inventory-save',
+                loadComponent: () =>
+                    import(
+                        './features/inventory/components/inventory-save/inventory-save'
+                    ).then((m) => m.InventorySave),
+            },
+            {
+                path: 'inventory-edit/:id',
+                loadComponent: () =>
+                    import(
+                        './features/inventory/components/inventory-save/inventory-save'
+                    ).then((m) => m.InventorySave),
+            },
+            {
+                path: 'inventory-view/:id',
+                loadComponent: () =>
+                    import(
+                        './features/inventory/components/inventory-save/inventory-save'
+                    ).then((m) => m.InventorySave),
+            },
             {
                 path: 'sales',
                 loadComponent: () =>
