@@ -6,7 +6,6 @@ import { ValidationToken } from 'shared/services/validationToken/validation-toke
 export const tokenGuard: CanActivateFn = (route, state) => {
   const cookie = inject(Cookie);
   const router = inject(Router);
-  const validation = inject(ValidationToken);
   const token = cookie.getCookie('token');
   if (token && isValidToken(token)) {
     return true;
@@ -16,7 +15,8 @@ export const tokenGuard: CanActivateFn = (route, state) => {
 };
 
 function isValidToken(token: string) {
-  const res = this.validation.validateToken(token);
+  const validation = inject(ValidationToken);
+  const res = validation.validateToken(token);
   if (res) {
     return true;
   } else {

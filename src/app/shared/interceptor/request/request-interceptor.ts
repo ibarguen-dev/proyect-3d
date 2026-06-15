@@ -13,7 +13,7 @@ export const requestInterceptor: HttpInterceptorFn = (req, next) => {
         cookie.deleteCookie();
         setTimeout(() => {
           window.location.href = '/'
-        }, 1000);
+        }, 9000);
       }
       else if (error.status == 404) {
         notification.errornotication('Error', error.error.message);

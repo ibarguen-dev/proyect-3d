@@ -22,6 +22,7 @@ export const refreshtokenInterceptor: HttpInterceptorFn = (req, next) => {
           if (
             req.url.startsWith(environment.apiUrl) &&
             !req.url.includes('auth/refresh-token') &&
+            !req.url.includes('user/refresh-token') &&
             !req.url.includes('user/login') &&
             cookie.getCookie('user')
           ) {
