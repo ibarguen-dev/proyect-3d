@@ -114,20 +114,11 @@ export class ClientSave implements OnInit {
   saveForm(data: ClientFormSave) {
     this.clientService.create(data).subscribe({
       next: (response) => {
-        // this.Notification.Successnotication(
-        //   MessagesTitle.CREATE,
-        //   MessagesBodyHttp.CREATE
-        // );
-        // this.isSpinning = false;
+        this.isSpinning.set(false);
         this.handleCancel();
       },
       complete: () => {
-
-        // this.Notification.Errornotication(
-        //   MessagesTitle.ERROR,
-        //   MessagesSign.MESSAGE
-        // );
-        // this.isSpinning = false;
+        this.notification.successnotication('Cliente creado', 'Cliente creado correctamente');
       },
     });
   }
@@ -135,13 +126,11 @@ export class ClientSave implements OnInit {
   updateForm(data: ClientFormUpdate) {
     this.clientService.updateClient(data.id, data).subscribe({
       next: () => {
-        // this.Notification.Successnotication(
-        //   MessagesTitle.UPDATE,
-        //   MessagesSign.MESSAGE
-        // );
-        /// this.cacheClientService.updateAllCacheClient(this.listOfData);
-        // this.isSpinning = false;
+        this.isSpinning.set(false);
         this.handleCancel();
+      },
+      complete: () => {
+        this.notification.successnotication('Cliente actualizado', 'Cliente actualizado correctamente');
       }
     });
   }

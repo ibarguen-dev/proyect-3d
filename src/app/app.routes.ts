@@ -47,20 +47,20 @@ export const routes: Routes = [
                         (m) => m.ClientSave
                     ),
             },
-            //   {
-            //     path: 'clients-edit/:id',
-            //     loadComponent: () =>
-            //       import('./features/client/components/client-modal/client-modal.component').then(
-            //         (m) => m.ClientModalComponent
-            //       ),
-            //   },
-            //   {
-            //     path: 'clients-view/:id',
-            //     loadComponent: () =>
-            //       import('./features/client/components/client-modal/client-modal.component').then(
-            //         (m) => m.ClientModalComponent
-            //       ),
-            //   },
+            {
+                path: 'clients-edit/:id',
+                loadComponent: () =>
+                    import('./features/client/components/client-save/client-save').then(
+                        (m) => m.ClientSave
+                    ),
+            },
+            {
+                path: 'clients-view/:id',
+                loadComponent: () =>
+                    import('./features/client/components/client-save/client-save').then(
+                        (m) => m.ClientSave
+                    ),
+            },
             {
                 path: 'inventory-save',
                 loadComponent: () =>
