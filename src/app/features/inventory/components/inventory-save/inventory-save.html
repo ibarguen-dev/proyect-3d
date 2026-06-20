@@ -3,7 +3,7 @@
         <!-- Header -->
         <div class="px-8 py-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
             <div>
-                <h2 class="text-2xl font-bold text-gray-800">{{ update ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+                <h2 class="text-2xl font-bold text-gray-800">{{ update() ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
                 <p class="text-sm text-gray-500 mt-1">Complete la información del producto a continuación</p>
             </div>
             <button nz-button nzType="text"
@@ -93,20 +93,20 @@
             <button
                 class="w-full sm:w-auto px-6 py-3 rounded-xl border border-gray-200 text-gray-600 font-semibold hover:bg-gray-100 hover:border-gray-300 transition-all duration-200 active:scale-95"
                 (click)="handleCancel()">
-                {{ isViewMode ? 'Volver' : 'Cancelar' }}
+                {{ isViewMode() ? 'Volver' : 'Cancelar' }}
             </button>
-            @if (!isViewMode) {
+            @if (!isViewMode()) {
             <button
                 class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-[#FF4500] to-[#ff5722] text-white font-semibold shadow-lg shadow-orange-200 hover:shadow-orange-300 hover:-translate-y-0.5 transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:shadow-none flex items-center justify-center gap-2"
-                [disabled]="FormIventary.invalid || isSpinning" (click)="validationForm()">
+                [disabled]="FormIventary.invalid || isSpinning()" (click)="validationForm()">
 
-                @if (isSpinning) {
+                @if (isSpinning()) {
                 <span class="animate-spin material-symbols-outlined text-[20px]">progress_activity</span>
                 } @else {
                 <span class="material-symbols-outlined text-[20px]">save</span>
                 }
 
-                {{ update ? 'Guardar Cambios' : 'Crear Producto' }}
+                {{ update() ? 'Guardar Cambios' : 'Crear Producto' }}
             </button>
             }
         </div>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import {
   FormGroup,
   FormsModule,
@@ -17,6 +17,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { productSave } from '../../model/productSave.interface';
 import { productUpdate } from '../../model/productUpdate.interface';
 import { InventoryService } from '../../services/inventory.service';
+import { Notification } from 'shared/services/notification/notification';
 @Component({
   selector: 'app-inventory-save',
   imports: [
@@ -30,20 +31,20 @@ export class InventorySave implements OnInit {
   FormIventary!: FormGroup;
   price!: number;
   title: string = 'Nuevo Producto';
-  update: boolean = false;
-  isSpinning: boolean = false;
-  isViewMode: boolean = false;
-  isButton: boolean = false;
+  update = signal<boolean>(false);
+  isSpinning = signal<boolean>(false);
+  isViewMode = signal<boolean>(false);
+  isButton = signal<boolean>(false);
   constructor(
     private fb: UntypedFormBuilder,
-    // private http: InventoryService,
-    // private Notification: NotificationService,
+    private notification: Notification,
     private router: Router,
     private route: ActivatedRoute,
     private http: InventoryService,
   ) { }
   ngOnInit(): void {
     this.formInventoryinitialize();
+    this.getId();
   }
 
   formInventoryinitialize(): FormGroup {
@@ -68,8 +69,8 @@ export class InventorySave implements OnInit {
 
   validationForm() {
 
-    if (this.FormIventary.valid && !this.update) {
-      this.isSpinning = true;
+    if (this.FormIventary.valid && !this.update()) {
+      this.isSpinning.set(true);
       const data: productSave = {
         name: this.FormIventary.value.name,
         price: Number(this.FormIventary.value.price),
@@ -82,7 +83,7 @@ export class InventorySave implements OnInit {
       this.saveForm(data);
     }
 
-    if (this.FormIventary.valid && this.update) {
+    if (this.FormIventary.valid && this.update()) {
 
 
       const data: productUpdate = {
@@ -96,7 +97,7 @@ export class InventorySave implements OnInit {
         categoryId: this.FormIventary.value.categoryId
       }
       console.log(data);
-      this.isSpinning = true;
+      this.isSpinning.set(true);
       console.log("edit");
       this.editInventory(data);
     }
@@ -107,23 +108,12 @@ export class InventorySave implements OnInit {
   saveForm(data: productSave) {
     this.http.createProduct(data).subscribe({
       next: () => {
-        this.isSpinning = false;
-        // this.Notification.Successnotication(
-        //   MessagesTitle.CREATE,
-        //   MessagesBodyHttp.CREATE
-        // );
+        this.isSpinning.set(false);
         this.handleCancel();
       },
       complete: () => {
-
-      },
-      error: () => {
-        this.isSpinning = false;
-        // this.Notification.Errornotication(
-        //   MessagesTitle.ERROR,
-        //   MessagesErrorHttp.ERROR505
-        // );
-      },
+        this.notification.successnotication("Exito", "Producto creado exitosamente");
+      }
     });
   }
   editFormInventory(data: any) {
@@ -142,20 +132,12 @@ export class InventorySave implements OnInit {
     console.log(data);
     this.http.editProduct(data, id).subscribe({
       next: () => {
-        this.isSpinning = false;
-        // this.Notification.Successnotication(
-        //   MessagesTitle.CREATE,
-        //   MessagesBodyHttp.CREATE
-        // );
+        this.isSpinning.set(false);
         this.handleCancel();
       },
-      error: () => {
-        this.isSpinning = false;
-        // this.Notification.Errornotication(
-        //   MessagesTitle.ERROR,
-        //   MessagesErrorHttp.ERROR505
-        // );
-      },
+      complete: () => {
+        this.notification.successnotication("Exito", "Producto editado exitosamente");
+      }
     });
   }
   profits() {
@@ -169,6 +151,7 @@ export class InventorySave implements OnInit {
   getInventory(id: string) {
     this.http.getInventory(id).subscribe({
       next: (response) => {
+        console.log(response);
         this.editFormInventory(response);
       },
       error: () => {
@@ -183,11 +166,11 @@ export class InventorySave implements OnInit {
     const id = this.route.snapshot.paramMap.get('id') || '';
     if (id) {
       this.title = 'Editar Producto';
-      this.update = true;
+      this.update.set(true);
 
       if (this.router.url.includes('-view')) {
         this.title = 'Detalles del Producto';
-        this.isViewMode = true;
+        this.isViewMode.set(true);
         this.FormIventary.disable();
       }
 
