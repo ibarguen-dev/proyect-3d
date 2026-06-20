@@ -40,13 +40,13 @@ export const routes: Routes = [
                         (m) => m.Client
                     ),
             },
-            //   {
-            //     path: 'clients-save',
-            //     loadComponent: () =>
-            //       import('./features/client/components/client-modal/client-modal.component').then(
-            //         (m) => m.ClientModalComponent
-            //       ),
-            //   },
+            {
+                path: 'clients-save',
+                loadComponent: () =>
+                    import('./features/client/components/client-save/client-save').then(
+                        (m) => m.ClientSave
+                    ),
+            },
             //   {
             //     path: 'clients-edit/:id',
             //     loadComponent: () =>
