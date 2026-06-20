@@ -1,9 +1,71 @@
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { CardVentasComponent } from 'shared/components/card-ventas/card-ventas';
+import { NotDataComponent } from 'shared/components/notdata/not-data.component';
+import { SalesI } from '../../model/sales';
+import { SalesService } from '../../services/sales.service';
 
 @Component({
   selector: 'app-sales',
-  imports: [],
+  imports: [
+    RouterModule,
+    CommonModule,
+    CardVentasComponent,
+    NotDataComponent
+  ],
   templateUrl: './sales.html',
   styleUrl: './sales.css',
 })
-export class Sales {}
+export class Sales implements OnInit {
+
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private http: SalesService
+  ) {
+
+  }
+  ngOnInit(): void {
+    this.searchProduct()
+  }
+
+  searchProduct(): void {
+    this.loading.set(true);
+    this.http.saleFind().subscribe({
+      next: (response) => {
+        console.log(response)
+        this.listOfData.set(response);
+        this.loading.set(false);
+      },
+    });
+  }
+
+  listOfData = signal<SalesI[]>([]);
+  loading = signal<boolean>(false);
+  isButtonModal = signal<boolean>(false);
+  editSale = signal<any>(null);
+
+  deleteAllSalesService() { }
+
+  openSaveSales() {
+    this.router.navigate(['../sales-save'], { relativeTo: this.route });
+  }
+  // drop(event: CdkDragDrop<string[]>): void {
+  //   moveItemInArray(this.listOfData, event.previousIndex, event.currentIndex);
+  //   this.cacheSalesService.updateAllCacheSales(this.listOfData);
+  // }
+  openEditSale(id: string) {
+    this.router.navigate(['../sales-edit', id], { relativeTo: this.route });
+  }
+
+  openViewSale(id: string) {
+    this.router.navigate(['../sales-view', id], { relativeTo: this.route });
+  }
+
+  deleteSale(id: string) {
+
+  }
+
+
+}

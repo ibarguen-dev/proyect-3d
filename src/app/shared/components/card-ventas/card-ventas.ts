@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
-// import { Sales } from '../../../features/sales/model/sales';
+import { SalesI } from '../../../features/sales/model/sales';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -11,19 +11,19 @@ import { CommonModule } from '@angular/common';
 export class CardVentasComponent implements OnInit {
   ngOnInit(): void {
   }
-  // @Input() sale!: Sales;
-  // @Output() edit = new EventEmitter<string>();
-  // @Output() delete = new EventEmitter<string>();
-  // @Output() view = new EventEmitter<string>();
+  @Input() sale!: SalesI;
+  @Output() edit = new EventEmitter<string>();
+  @Output() delete = new EventEmitter<string>();
+  @Output() view = new EventEmitter<string>();
   onEdit() {
-    //this.edit.emit(this.sale.id);
+    this.edit.emit(this.sale.id);
   }
 
   onDelete() {
-    //this.delete.emit(this.sale.id);
+    this.delete.emit(this.sale.id);
   }
 
   onView() {
-    //this.view.emit(this.sale.id);
+    this.view.emit(this.sale.id);
   }
 }

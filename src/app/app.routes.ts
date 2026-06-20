@@ -89,27 +89,27 @@ export const routes: Routes = [
                         (m) => m.Sales
                     ),
             },
-            //   {
-            //     path: 'sales-save',
-            //     loadComponent: () =>
-            //       import('./features/sales/components/save-sales/save-sales.component').then(
-            //         (m) => m.SaveSalesComponent
-            //       ),
-            //   },
-            //   {
-            //     path: 'sales-edit/:id',
-            //     loadComponent: () =>
-            //       import('./features/sales/components/save-sales/save-sales.component').then(
-            //         (m) => m.SaveSalesComponent
-            //       ),
-            //   },
-            //   {
-            //     path: 'sales-view/:id',
-            //     loadComponent: () =>
-            //       import('./features/sales/components/save-sales/save-sales.component').then(
-            //         (m) => m.SaveSalesComponent
-            //       ),
-            //   }
+            {
+                path: 'sales-save',
+                loadComponent: () =>
+                    import('./features/sales/components/sales-save/sales-save').then(
+                        (m) => m.SalesSave
+                    ),
+            },
+            {
+                path: 'sales-edit/:id',
+                loadComponent: () =>
+                    import('./features/sales/components/sales-save/sales-save').then(
+                        (m) => m.SalesSave
+                    ),
+            },
+            {
+                path: 'sales-view/:id',
+                loadComponent: () =>
+                    import('./features/sales/components/sales-save/sales-save').then(
+                        (m) => m.SalesSave
+                    ),
+            }
 
         ],
     }
