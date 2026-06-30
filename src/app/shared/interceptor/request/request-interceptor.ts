@@ -10,10 +10,10 @@ export const requestInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((error: HttpErrorResponse) => {
       if (error.status == 401 || error.status == 403) {
         notification.errornotication('Error', error.error.message);
-        cookie.deleteCookie();
-        setTimeout(() => {
-          window.location.href = '/'
-        }, 9000);
+        //cookie.deleteCookie();
+        // setTimeout(() => {
+        //   // window.location.href = '/'
+        // }, 9000);
       }
       else if (error.status == 404) {
         notification.errornotication('Error', error.error.message);
