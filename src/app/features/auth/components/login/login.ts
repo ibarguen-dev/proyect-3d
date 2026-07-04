@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { Cookie } from 'shared/services/cookie/cookie';
 import { LoginInterface, LoginResponseInterface } from '../../interface/loginInterface';
 import { Logins } from '../../service/logins';
-
+import { Notification } from 'shared/services/notification/notification';
 @Component({
   standalone: true,
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -20,7 +20,7 @@ export class Login implements OnInit {
     private router: Router,
     private cookie: Cookie,
     private http: Logins,
-
+    private notification: Notification
   ) { }
   ngOnInit(): void {
     this.formLogininitialize();
@@ -41,11 +41,7 @@ export class Login implements OnInit {
       },
       complete: () => { },
       error: () => {
-        console.log('error');
-        // this.notification.Errornotication(
-        //   MessagesTitle.ERROR,
-        //   MessagesSign.MESSAGE
-        // );
+
       },
     });
   }
@@ -56,7 +52,12 @@ export class Login implements OnInit {
     this.cookie.saveCookie('rol', data.rol);
     this.cookie.saveCookie('name', data.name);
     this.cookie.saveCookie('userId', data.id);
-    this.router.navigate(['home']);
+    if (data.mustChangePassword || data.temporaryPassword) {
+      this.notification.infonotication("Alerta", "Debe cambiar la contraseña")
+      this.router.navigate(['change-password']);
+    } else {
+      this.router.navigate(['home']);
+    }
   }
 
   validForm() {

@@ -26,5 +26,10 @@ export const ruta = [
     //     name: 'Ajustes',
     //     url: 'settings',
     //     icon: 'settings'
-    // }
+    // },
+    {
+        name: 'administración de usuarios',
+        url: 'administration',
+        icon: 'location_home'
+    }
 ]

@@ -4,7 +4,15 @@ import { tokenGuard } from 'shared/guard/token/token-guard';
 export const routes: Routes = [
     {
         path: '',
-        loadComponent: () => import('./features/login/components/login/login').then((m) => m.Login)
+        loadComponent: () => import('./features/auth/components/login/login').then((m) => m.Login)
+    },
+    {
+        path: 'recover-password',
+        loadComponent: () => import('./features/auth/components/recover-password/recover-password').then((m) => m.RecoverPassword)
+    },
+    {
+        path: 'change-password',
+        loadComponent: () => import('./features/auth/components/change-password/change-password').then((m) => m.ChangePassword)
     },
     {
         path: 'home',
@@ -108,6 +116,13 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import('./features/sales/components/sales-save/sales-save').then(
                         (m) => m.SalesSave
+                    ),
+            },
+            {
+                path: 'administration',
+                loadComponent: () =>
+                    import('./features/administration/components/administration/administration').then(
+                        (m) => m.Administration
                     ),
             }
 

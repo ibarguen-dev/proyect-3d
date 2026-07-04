@@ -9,4 +9,6 @@ export interface LoginResponseInterface {
     rol: string;
     name: string;
     id: string;
+    mustChangePassword: boolean,
+    temporaryPassword: boolean
 }
