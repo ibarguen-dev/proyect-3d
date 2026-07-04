@@ -7,6 +7,6 @@ export class AdministrationS {
     constructor(private http: HttpClient) { }
 
     FindUsers(): Observable<any> {
-        return this.http.get<any>(`${environment.apiUrl}/users`);
+        return this.http.get<any>(`${environment.apiUrl}user/find-all`);
     }
 }

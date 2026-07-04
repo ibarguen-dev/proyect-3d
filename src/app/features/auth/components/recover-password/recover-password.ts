@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormGroup, ReactiveFormsModule, UntypedFormBuilder, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ChangePasswordService } from '../../service/change-password/change-password-s';
+import { RecoverPasswordS } from '../../service/recover-password/recover-password-s';
 import { Notification } from 'shared/services/notification/notification';
 @Component({
   selector: 'app-recover-password',
@@ -14,7 +14,7 @@ export class RecoverPassword {
   loginForm!: FormGroup;
   constructor(
     private fb: UntypedFormBuilder,
-    private changePasswordService: ChangePasswordService,
+    private recoverPassword: RecoverPasswordS,
     private notification: Notification
   ) { }
   ngOnInit(): void {
@@ -29,7 +29,7 @@ export class RecoverPassword {
 
   validForm() {
     if (this.loginForm.valid) {
-      this.changePasswordService.changePassword(this.loginForm.value).subscribe({
+      this.recoverPassword.recoverPassword(this.loginForm.value).subscribe({
         next: (response: any) => {
           this.notification.successnotication('exito', response.message);
         },

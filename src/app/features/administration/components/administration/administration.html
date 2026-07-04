@@ -1,64 +1,54 @@
-<div>
+<div class="block">
+  <!-- Header buttons -->
+  <div class="flex justify-end gap-2 mb-6">
+    <button
+      (click)="showUserModal()"
+      class="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-[#FF6B00] rounded-xl hover:bg-[#ff7d1a] focus:outline-none focus:ring-4 focus:ring-orange-200 shadow-sm transition-colors"
+    >
+      <span class="material-symbols-outlined align-middle text-[18px]">person_add</span>
+      Crear Usuario
+    </button>
+  </div>
 
-    <h2 class="text-center text-xl font-semibold text-gray-900">
-        Administración de usuarios
-    </h2>
-
-    <div class="relative flex justify-between mt-4 z-50">
-        <button (click)="showUserModal()"
-            class="px-6 py-2 text-sm font-medium text-white bg-orange-600 rounded-lg hover:bg-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-300 cursor-pointer">
-            <span class="material-symbols-outlined align-middle mr-2">add</span>
-            Crear Usuario
-        </button>
-        <button (click)="showRoleModal()"
-            class="px-6 py-2 text-sm font-medium text-white bg-orange-600 rounded-lg hover:bg-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-300 cursor-pointer">
-            <span class="material-symbols-outlined align-middle mr-2">add</span>
-            Crear rol
-        </button>
+  <!-- Search Bar -->
+  <div class="mb-6 relative">
+    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+      <span class="material-symbols-outlined text-gray-400">search</span>
     </div>
+    <input
+      type="text"
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+      class="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-orange-500 focus:border-orange-500 sm:text-sm transition duration-150 ease-in-out shadow-sm"
+      placeholder="Buscar usuarios..."
+    />
+    @if (searchTerm()) {
+      <div
+        class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+        (click)="searchTerm.set('')"
+      >
+        <span class="material-symbols-outlined text-gray-400 hover:text-gray-600">close</span>
+      </div>
+    }
+  </div>
 
-    <div class="mt-4 border border-gray-200 rounded-lg overflow-hidden shadow-md">
-        <table class="w-full text-sm text-left text-gray-500">
-            <thead>
-                <tr>
-                    <th class="text-center text-sm font-medium text-gray-700 uppercase bg-gray-50">
-                        No
-                    </th>
-                    <th class=" text-center text-sm font-medium text-gray-700 uppercase bg-gray-50">Usuario
-                    </th>
-                    <th class=" text-center text-sm font-medium text-gray-700 uppercase bg-gray-50">
-                        Nombre</th>
-                    <th class=" text-center text-sm font-medium text-gray-700 uppercase bg-gray-50">
-                        Rol</th>
-                    <th class=" text-center text-sm font-medium text-gray-700 uppercase bg-gray-50">
-                        Estado</th>
-                    <th class=" text-center text-sm font-medium text-gray-700 uppercase bg-gray-50">
-                        Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td class=" text-center text-gray-700">1</td>
-                    <td class=" text-center text-gray-700">admin</td>
-                    <td class=" text-center text-gray-700">Administrador</td>
-                    <td class=" text-center text-gray-700">Administrador</td>
-                    <td class=" text-center text-gray-700">Activo</td>
-                    <td class="flex justify-center space-x-2">
-                        <button
-                            class="px-3 py-1 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 cursor-pointer">
-                            <span class="material-symbols-outlined align-middle">edit</span>
-                        </button>
-                        <button
-                            class="px-3 py-1 text-xs font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 cursor-pointer">
-                            <span class="material-symbols-outlined align-middle">delete</span>
-                        </button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
+  <!-- User cards list -->
+  <div class="user-list">
+    @for (item of listOfData(); track item.id) {
+      <app-card-user
+        [item]="item"
+        (edit)="onEditUser(item)"
+        (view)="onViewUser(item)"
+        (delete)="onDeleteUser(item)"
+      ></app-card-user>
+    } @empty {
+      <app-not-data
+        [title]="'No hay usuarios'"
+        [description]="'No hay usuarios registrados'"
+        [icon]="'group_off'"
+      ></app-not-data>
+    }
+  </div>
 </div>
 
 <app-user-modal #userModal />
-<app-role-modal #roleModal />
