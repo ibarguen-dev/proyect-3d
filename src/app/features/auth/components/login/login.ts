@@ -3,7 +3,7 @@ import { ReactiveFormsModule, UntypedFormBuilder, FormGroup, Validators } from '
 import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { Cookie } from 'shared/services/cookie/cookie';
 import { LoginInterface, LoginResponseInterface } from '../../interface/loginInterface';
-import { Logins } from '../../service/logins';
+import { Logins } from '../../service/login/logins';
 import { Notification } from 'shared/services/notification/notification';
 @Component({
   standalone: true,
@@ -41,6 +41,7 @@ export class Login implements OnInit {
       },
       complete: () => { },
       error: () => {
+        this.notification.errornotication('Error', 'Usuario o contraseña incorrectos');
 
       },
     });

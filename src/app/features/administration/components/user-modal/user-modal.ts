@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormGroup, UntypedFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Notification } from 'shared/services/notification/notification';
+import { AdministrationS } from '../../service/administration/administration-s';
 
 @Component({
   selector: 'app-user-modal',
@@ -8,7 +9,7 @@ import { Notification } from 'shared/services/notification/notification';
   templateUrl: './user-modal.html',
   styleUrl: './user-modal.css',
 })
-export class UserModal {
+export class UserModal implements OnInit {
   isVisible = signal<boolean>(false);
   isSpinning = signal<boolean>(false);
   formUser!: FormGroup;
@@ -20,9 +21,24 @@ export class UserModal {
 
   constructor(
     private fb: UntypedFormBuilder,
-    private notification: Notification
+    private notification: Notification,
+    private administrationS: AdministrationS
   ) {
+
+  }
+  ngOnInit(): void {
     this.initializeForm();
+    this.findRoles();
+  }
+
+  findRoles() {
+    this.administrationS.FindRoles().subscribe({
+      next: (response) => {
+        this.roles.set(response);
+      },
+      complete: () => { },
+      error: () => { },
+    });
   }
 
   initializeForm(): FormGroup {
@@ -31,7 +47,7 @@ export class UserModal {
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      roleId: ['', Validators.required],
+      rolId: ['', Validators.required],
     }));
   }
 
@@ -48,12 +64,21 @@ export class UserModal {
     if (this.formUser.valid) {
       this.isSpinning.set(true);
       const data = this.formUser.value;
-      console.log('Usuario creado:', data);
-      setTimeout(() => {
-        this.isSpinning.set(false);
+      this.createUser(data);
+    }
+  }
+
+  createUser(data: any) {
+    this.administrationS.CreateUser(data).subscribe({
+      next: (response) => {
         this.notification.successnotication('Usuario creado', 'El usuario se creó correctamente');
         this.hide();
-      }, 1000);
-    }
+      },
+      complete: () => { },
+      error: (error) => {
+        this.notification.errornotication('Error', error.error.message);
+        this.hide();
+      },
+    });
   }
 }

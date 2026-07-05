@@ -9,4 +9,12 @@ export class AdministrationS {
     FindUsers(): Observable<any> {
         return this.http.get<any>(`${environment.apiUrl}user/find-all`);
     }
+
+    FindRoles(): Observable<any> {
+        return this.http.get<any>(`${environment.apiUrl}role`);
+    }
+
+    CreateUser(data: any): Observable<any> {
+        return this.http.post<any>(`${environment.apiUrl}user`, data);
+    }
 }
