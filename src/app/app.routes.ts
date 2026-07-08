@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { tokenGuard } from 'shared/guard/token/token-guard';
+import { rolGuard } from 'shared/guard/rol/rol-guard';
 
 export const routes: Routes = [
     {
@@ -120,6 +121,7 @@ export const routes: Routes = [
             },
             {
                 path: 'administration',
+                canActivate: [rolGuard(['administradores'])],
                 loadComponent: () =>
                     import('./features/administration/components/administration/administration').then(
                         (m) => m.Administration

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router, RouterModule, RouterOutlet } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { Cookie } from 'shared/services/cookie/cookie';
 import { LoginInterface, LoginResponseInterface } from '../../interface/loginInterface';
 import { Logins } from '../../service/login/logins';

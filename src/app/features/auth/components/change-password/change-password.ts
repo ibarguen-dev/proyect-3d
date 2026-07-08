@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
-import { RouterModule } from '@angular/router';
 import { Notification } from 'shared/services/notification/notification';
 import { ChangePasswordService } from '../../service/change-password/change-password-s';
+import { Router, RouterModule } from '@angular/router';
 @Component({
   selector: 'app-change-password',
   imports: [ReactiveFormsModule, RouterModule],
@@ -15,7 +15,8 @@ export class ChangePassword {
   constructor(
     private fb: UntypedFormBuilder,
     private notification: Notification,
-    private http: ChangePasswordService
+    private http: ChangePasswordService,
+    private router: Router,
   ) { }
   ngOnInit(): void {
     this.formLogininitialize();
@@ -45,8 +46,11 @@ export class ChangePassword {
         next: (response: any) => {
           this.notification.successnotication('exito', response.message);
         },
-        error: () => {
-          this.notification.errornotication('error', 'Error al cambiar la contraseña');
+        complete: () => {
+          this.router.navigate(['home']);
+        },
+        error: (error) => {
+          this.notification.errornotication('error', error.error.message);
         }
       });
     }
