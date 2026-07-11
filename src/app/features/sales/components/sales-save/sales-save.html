@@ -194,7 +194,7 @@
                             {{ isViewMode() ? 'Volver' : 'Cancelar' }}
                         </button>
                         @if (!isViewMode()) {
-                        <button (click)="validationForm()" [disabled]="details().length === 0 || isSpinning() || formSales.invalid"
+                        <button type="button" (click)="validationForm()" [disabled]="details().length === 0 || isSpinning() || formSales.invalid"
                             class="w-full py-3 rounded-xl bg-gradient-to-r from-[#FF4500] to-[#FF4500]/90 text-white font-bold shadow-lg shadow-[#FF4500]/20 hover:shadow-[#FF4500]/30 hover:-translate-y-0.5 transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:shadow-none flex items-center justify-center gap-2">
                             @if (isSpinning()) {
                             <span class="animate-spin material-symbols-outlined text-[20px]">progress_activity</span>

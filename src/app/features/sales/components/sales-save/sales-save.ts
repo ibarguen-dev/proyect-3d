@@ -16,6 +16,7 @@ import { ConvertSalesService } from '../../services/convert-sales.service';
 import { Notification } from 'shared/services/notification/notification';
 import { InventoryService } from '../../../inventory/services/inventory.service';
 import { ClientsService } from '../../../client/service/clients.service';
+import { LocalStoreService } from 'shared/services/localstore/localstore.service';
 
 @Component({
   selector: 'app-sales-save',
@@ -47,6 +48,7 @@ export class SalesSave implements OnInit {
     private datePipe: DatePipe,
     private inventoryService: InventoryService,
     private clientService: ClientsService,
+    private localStore: LocalStoreService,
   ) {}
 
   get detailsFormArray(): FormArray {
@@ -83,7 +85,7 @@ export class SalesSave implements OnInit {
   }
 
   loadProducts() {
-    const products: any[] = JSON.parse(this.CookieService.getCookie('products')) || [];
+    const products: any[] = JSON.parse(this.localStore.getLocalStorage('products') || '[]');
     if (products.length > 0) {
       this.products.set(products);
 
@@ -99,7 +101,7 @@ export class SalesSave implements OnInit {
   }
 
   loadClients() {
-    const clients: any[] = JSON.parse(this.CookieService.getCookie('clients')) || [];
+    const clients: any[] = JSON.parse(this.localStore.getLocalStorage('clients') || '[]');
     if (clients.length > 0) {
       this.clients.set(clients);
       return;
@@ -128,12 +130,16 @@ export class SalesSave implements OnInit {
   }
 
   validationForm() {
+    // Guard sincrónico: evita reentrada si el usuario hace doble-click
+    // antes de que Angular aplique el [disabled] ligado a isSpinning()
+    if (this.isSpinning()) {
+      return;
+    }
+
     if (this.formSales.valid && !this.update() && this.details().length > 0) {
       this.isSpinning.set(true);
       this.saveForm(this.formSales.value);
-    }
-
-    if (this.formSales.valid && this.update()) {
+    } else if (this.formSales.valid && this.update()) {
       this.isSpinning.set(true);
       const data = this.convertSalesService.updateSale(this.formSales.value);
       this.updateForm(data);
@@ -149,6 +155,7 @@ export class SalesSave implements OnInit {
       complete: () => {
         this.isSpinning.set(false);
         this.handleCancel();
+        this.localStore.deleteLocalStorage('sales');
       },
     });
   }
@@ -209,6 +216,7 @@ export class SalesSave implements OnInit {
         console.log('exito', res);
       },
       complete: () => {
+        this.localStore.deleteLocalStorage('sales');
         this.isSpinning.set(false);
         this.handleCancel();
       },

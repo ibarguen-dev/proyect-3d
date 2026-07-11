@@ -7,23 +7,17 @@ import {
   Validators,
 } from '@angular/forms';
 
-import {
-  MessagesBodyHttp,
-  MessagesErrorHttp,
-  MessagesTitle,
-} from 'shared/model/Messages';
+import { MessagesBodyHttp, MessagesErrorHttp, MessagesTitle } from 'shared/model/Messages';
 
 import { Router, ActivatedRoute } from '@angular/router';
 import { productSave } from '../../model/productSave.interface';
 import { productUpdate } from '../../model/productUpdate.interface';
 import { InventoryService } from '../../services/inventory.service';
 import { Notification } from 'shared/services/notification/notification';
+import { LocalStoreService } from 'shared/services/localstore/localstore.service';
 @Component({
   selector: 'app-inventory-save',
-  imports: [
-    FormsModule,
-    ReactiveFormsModule
-  ],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './inventory-save.html',
   styleUrl: './inventory-save.css',
 })
@@ -41,7 +35,8 @@ export class InventorySave implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private http: InventoryService,
-  ) { }
+    private localStore: LocalStoreService,
+  ) {}
   ngOnInit(): void {
     this.formInventoryinitialize();
     this.getId();
@@ -66,8 +61,12 @@ export class InventorySave implements OnInit {
     this.router.navigate([urlCompleta], { relativeTo: this.route });
   }
 
-
   validationForm() {
+    // Guard sincrónico: evita reentrada si el usuario hace doble-click
+    // antes de que Angular aplique el [disabled] ligado a isSpinning()
+    if (this.isSpinning()) {
+      return;
+    }
 
     if (this.FormIventary.valid && !this.update()) {
       this.isSpinning.set(true);
@@ -78,14 +77,10 @@ export class InventorySave implements OnInit {
         cost: Number(this.FormIventary.value.cost),
         profit: Number(this.FormIventary.value.profit),
         description: this.FormIventary.value.description,
-        categoryId: this.FormIventary.value.categoryId
-      }
+        categoryId: this.FormIventary.value.categoryId,
+      };
       this.saveForm(data);
-    }
-
-    if (this.FormIventary.valid && this.update()) {
-
-
+    } else if (this.FormIventary.valid && this.update()) {
       const data: productUpdate = {
         id: this.FormIventary.value.id,
         name: this.FormIventary.value.name,
@@ -94,15 +89,11 @@ export class InventorySave implements OnInit {
         cost: Number(this.FormIventary.value.cost),
         profit: Number(this.FormIventary.value.profit),
         description: this.FormIventary.value.description,
-        categoryId: this.FormIventary.value.categoryId
-      }
-      console.log(data);
+        categoryId: this.FormIventary.value.categoryId,
+      };
       this.isSpinning.set(true);
-      console.log("edit");
       this.editInventory(data);
     }
-
-
   }
 
   saveForm(data: productSave) {
@@ -112,8 +103,9 @@ export class InventorySave implements OnInit {
         this.handleCancel();
       },
       complete: () => {
-        this.notification.successnotication("Exito", "Producto creado exitosamente");
-      }
+        this.notification.successnotication('Exito', 'Producto creado exitosamente');
+        this.localStore.deleteLocalStorage('inventory');
+      },
     });
   }
   editFormInventory(data: any) {
@@ -136,8 +128,8 @@ export class InventorySave implements OnInit {
         this.handleCancel();
       },
       complete: () => {
-        this.notification.successnotication("Exito", "Producto editado exitosamente");
-      }
+        this.notification.successnotication('Exito', 'Producto editado exitosamente');
+      },
     });
   }
   profits() {

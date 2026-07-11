@@ -56,12 +56,17 @@ export class ClientSave implements OnInit {
   }
 
   validationForm() {
+    // Guard sincrónico: evita reentrada si el usuario hace doble-click
+    // antes de que Angular aplique el [disabled] ligado a isSpinning()
+    if (this.isSpinning()) {
+      return;
+    }
+
     if (this.formClients.valid && !this.update()) {
       this.isSpinning.set(true);
       const data: ClientFormSave = this.mapToClientFormSave();
       this.saveForm(data);
-    }
-    if (this.formClients.valid && this.update()) {
+    } else if (this.formClients.valid && this.update()) {
       this.isSpinning.set(true);
       const data: ClientFormUpdate = this.mapToClientFormUpdate();
       this.updateForm(data);
