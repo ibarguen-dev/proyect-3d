@@ -121,7 +121,7 @@ export const routes: Routes = [
             },
             {
                 path: 'administration',
-                canActivate: [rolGuard(['administradores'])],
+                //canActivate: [rolGuard(['administradores'])],
                 loadComponent: () =>
                     import('./features/administration/components/administration/administration').then(
                         (m) => m.Administration

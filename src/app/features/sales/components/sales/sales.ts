@@ -5,6 +5,7 @@ import { CardVentasComponent } from 'shared/components/card-ventas/card-ventas';
 import { NotDataComponent } from 'shared/components/notdata/not-data.component';
 import { SalesI } from '../../model/sales';
 import { SalesService } from '../../services/sales.service';
+import { Notification } from 'shared/services/notification/notification';
 
 @Component({
   selector: 'app-sales',
@@ -22,7 +23,8 @@ export class Sales implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private http: SalesService
+    private http: SalesService,
+    private notification: Notification,
   ) {
 
   }
@@ -46,7 +48,18 @@ export class Sales implements OnInit {
   isButtonModal = signal<boolean>(false);
   editSale = signal<any>(null);
 
-  deleteAllSalesService() { }
+  deleteAllSalesService() {
+
+    this.http.saleDeleteAll().subscribe({
+      next: () => {
+        this.notification.successnotication('Exito', 'Venta eliminada exitosamente');
+        this.listOfData.set([])
+      },
+      error: (error) => {
+        this.notification.errornotication('Error', 'Error al eliminar la venta');
+      }
+    });
+  }
 
   openSaveSales() {
     this.router.navigate(['../sales-save'], { relativeTo: this.route });
@@ -64,7 +77,15 @@ export class Sales implements OnInit {
   }
 
   deleteSale(id: string) {
-
+    // this.http.saleDelete(id).subscribe({
+    //   next: () => {
+    //     this.notification.successnotication('Exito', 'Venta eliminada exitosamente');
+    //     this.listOfData.set([])
+    //   },
+    //   error: (error) => {
+    //     this.notification.errornotication('Error', 'Error al eliminar la venta');
+    //   }
+    // });
   }
 
 

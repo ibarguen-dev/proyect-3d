@@ -4,12 +4,9 @@
         (click)="openSaveSales()">
         <span class="material-symbols-outlined text-3xl">add</span>
     </button>
-    @if (listOfData() && listOfData.length > 0) {
+    @if (listOfData() && listOfData().length > 0) {
     <div class="flex justify-end pr-4 mb-2">
-        <button nz-button nzType="primary" nzDanger nz-popconfirm
-            nzPopconfirmTitle="¿Está seguro de eliminar todas las ventas?" (nzOnConfirm)="deleteAllSalesService()"
-            nzOkText="Sí" nzCancelText="No">
-            <span nz-icon nzType="delete"></span>
+        <button class="bg-red-500 text-white px-4 py-2 rounded-lg" (click)="deleteAllSalesService()">
             Eliminar Todo
         </button>
     </div>
