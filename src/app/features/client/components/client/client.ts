@@ -22,9 +22,7 @@ export class Client implements OnInit {
     if (!term) {
       return data;
     }
-    return data.filter((item) =>
-      item.name.toLowerCase().includes(term)
-    );
+    return data.filter((item) => item.name.toLowerCase().includes(term));
   });
 
   constructor(
@@ -32,10 +30,19 @@ export class Client implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private localStore: LocalStoreService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
-    this.loadClients();
+    this.localSearch();
+  }
+
+  localSearch() {
+    const cached = JSON.parse(this.localStore.getLocalStorage('clients') || '[]');
+    if (cached.length > 0) {
+      this.originalData.set(cached);
+    } else {
+      this.loadClients();
+    }
   }
 
   loadClients(): void {
@@ -53,7 +60,7 @@ export class Client implements OnInit {
         this.loading.set(false);
         const cached = JSON.parse(this.localStore.getLocalStorage('clients') || '[]');
         this.originalData.set(cached);
-      }
+      },
     });
   }
 
@@ -66,7 +73,7 @@ export class Client implements OnInit {
   }
 
   openViewModal(item: any) {
-    console.log("aca")
+    console.log('aca');
     this.router.navigate(['../clients-view', item.id], { relativeTo: this.route });
   }
 }

@@ -1,9 +1,16 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { FormGroup, UntypedFormBuilder, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
+import {
+  FormGroup,
+  UntypedFormBuilder,
+  Validators,
+  ReactiveFormsModule,
+  FormsModule,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ClientFormSave, ClientFormUpdate } from '../../model/ClientForm';
 import { ClientsService } from '../../service/clients.service';
 import { Notification } from 'shared/services/notification/notification';
+import { LocalStoreService } from 'shared/services/localstore/localstore.service';
 @Component({
   selector: 'app-client-save',
   imports: [ReactiveFormsModule],
@@ -11,7 +18,6 @@ import { Notification } from 'shared/services/notification/notification';
   styleUrl: './client-save.css',
 })
 export class ClientSave implements OnInit {
-
   formClients!: FormGroup;
   isSpinning = signal<boolean>(false);
   isViewMode = signal<boolean>(false);
@@ -25,7 +31,7 @@ export class ClientSave implements OnInit {
     private route: ActivatedRoute,
     private notification: Notification,
     private clientService: ClientsService,
-
+    private localStore: LocalStoreService,
   ) {
     this.initializeForm();
   }
@@ -67,7 +73,7 @@ export class ClientSave implements OnInit {
       name: formValue.name,
       phone: formValue.phone,
       address: formValue.address,
-      email: formValue.email
+      email: formValue.email,
     };
   }
 
@@ -78,7 +84,7 @@ export class ClientSave implements OnInit {
       name: formValue.name,
       phone: formValue.phone,
       address: formValue.address,
-      email: formValue.email
+      email: formValue.email,
     };
   }
 
@@ -104,9 +110,9 @@ export class ClientSave implements OnInit {
       next: (response) => {
         this.formClients.patchValue(response);
       },
-      complete: () => { },
+      complete: () => {},
       error: (error) => {
-        console.log(error)
+        console.log(error);
       },
     });
   }
@@ -118,6 +124,7 @@ export class ClientSave implements OnInit {
         this.handleCancel();
       },
       complete: () => {
+        this.localStore.deleteLocalStorage('clients');
         this.notification.successnotication('Cliente creado', 'Cliente creado correctamente');
       },
     });
@@ -130,8 +137,12 @@ export class ClientSave implements OnInit {
         this.handleCancel();
       },
       complete: () => {
-        this.notification.successnotication('Cliente actualizado', 'Cliente actualizado correctamente');
-      }
+        this.localStore.deleteLocalStorage('clients');
+        this.notification.successnotication(
+          'Cliente actualizado',
+          'Cliente actualizado correctamente',
+        );
+      },
     });
   }
 }
