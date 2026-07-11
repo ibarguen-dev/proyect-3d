@@ -1,6 +1,13 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
-import { AbstractControl, FormArray, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormArray,
+  ReactiveFormsModule,
+  UntypedFormBuilder,
+  UntypedFormGroup,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Cookie } from 'shared/services/cookie/cookie';
 import { SalesService } from '../../services/sales.service';
@@ -12,10 +19,7 @@ import { ClientsService } from '../../../client/service/clients.service';
 
 @Component({
   selector: 'app-sales-save',
-  imports: [
-    ReactiveFormsModule,
-    DecimalPipe
-  ],
+  imports: [ReactiveFormsModule, DecimalPipe],
   providers: [DatePipe],
   templateUrl: './sales-save.html',
   styleUrl: './sales-save.css',
@@ -42,8 +46,8 @@ export class SalesSave implements OnInit {
     private convertSalesService: ConvertSalesService,
     private datePipe: DatePipe,
     private inventoryService: InventoryService,
-    private clientService: ClientsService
-  ) { }
+    private clientService: ClientsService,
+  ) {}
 
   get detailsFormArray(): FormArray {
     return this.formSales.get('details') as FormArray;
@@ -55,9 +59,8 @@ export class SalesSave implements OnInit {
     this.formSalesInitialize();
     this.loadProducts();
     this.loadClients();
-    this.getId()
+    this.getId();
   }
-
 
   formSalesInitialize() {
     const today = this.datePipe.transform(new Date(), 'dd/MM/yyyy') || '';
@@ -73,16 +76,14 @@ export class SalesSave implements OnInit {
       salesTotal: [0],
       profit: [0],
       cost: [0],
-      details: this.fb.array([])
+      details: this.fb.array([]),
     });
 
     this.details.set(this.detailsFormArray.controls);
   }
 
   loadProducts() {
-
-    const products: any[] = []
-    //JSON.parse(this.CookieService.getCookie('products')) || [];
+    const products: any[] = JSON.parse(this.CookieService.getCookie('products')) || [];
     if (products.length > 0) {
       this.products.set(products);
 
@@ -91,15 +92,14 @@ export class SalesSave implements OnInit {
 
     this.inventoryService.allProducts().subscribe({
       next: (response: inventory[]) => {
-        console.log('respuesta', response)
+        console.log('respuesta', response);
         this.products.set(response);
       },
     });
   }
 
   loadClients() {
-    const clients: any[] = []
-    //JSON.parse(this.localStore.getLocalStorage('clients')) || [];
+    const clients: any[] = JSON.parse(this.CookieService.getCookie('clients')) || [];
     if (clients.length > 0) {
       this.clients.set(clients);
       return;
@@ -107,7 +107,7 @@ export class SalesSave implements OnInit {
 
     this.clientService.allClients().subscribe({
       next: (response: any) => {
-        console.log('respuesta', response)
+        console.log('respuesta', response);
         this.clients.set(response);
       },
     });
@@ -133,41 +133,39 @@ export class SalesSave implements OnInit {
       this.saveForm(this.formSales.value);
     }
 
-
     if (this.formSales.valid && this.update()) {
       this.isSpinning.set(true);
-      const data = this.convertSalesService.updateSale(this.formSales.value)
+      const data = this.convertSalesService.updateSale(this.formSales.value);
       this.updateForm(data);
     }
   }
 
   updateForm(data: any) {
-
     this.salesService.saleUpdate(data, this.formSales.value.id).subscribe({
       next: (res: any) => {
         this.notification.successnotication('Exito', 'Venta actualizada exitosamente');
-        console.log('exito', res)
+        console.log('exito', res);
       },
       complete: () => {
         this.isSpinning.set(false);
-        this.handleCancel()
-      }
+        this.handleCancel();
+      },
     });
   }
 
   addProductToCart(event: Event) {
-
-
     const selectElement = event.target as HTMLSelectElement;
     const productId = selectElement.value;
-    console.log(productId)
+    console.log(productId);
     if (!productId) return;
 
-    const product = this.products().find(p => p.id === productId);
-    console.log(product)
+    const product = this.products().find((p) => p.id === productId);
+    console.log(product);
     if (!product) return;
 
-    const existingRowIndex = this.detailsFormArray.controls.findIndex(ctrl => ctrl.get('productId')?.value === productId);
+    const existingRowIndex = this.detailsFormArray.controls.findIndex(
+      (ctrl) => ctrl.get('productId')?.value === productId,
+    );
 
     if (existingRowIndex > -1) {
       const existingCtrl = this.detailsFormArray.at(existingRowIndex);
@@ -183,7 +181,7 @@ export class SalesSave implements OnInit {
         price: [Number(product.price) || 0, [Validators.required, Validators.min(0)]],
         cost: [Number(product.cost) || 0],
         profit: [Number(product.profit) || 0],
-        total: [Number(product.price) || 0]
+        total: [Number(product.price) || 0],
       });
 
       detailForm.get('quantity')?.valueChanges.subscribe(() => {
@@ -204,16 +202,16 @@ export class SalesSave implements OnInit {
   }
 
   saveForm(data: any) {
-    console.log(data)
+    console.log(data);
     this.salesService.saleCreate(data).subscribe({
       next: (res: any) => {
         this.notification.successnotication('Exito', 'Venta creada exitosamente');
-        console.log('exito', res)
+        console.log('exito', res);
       },
       complete: () => {
         this.isSpinning.set(false);
         this.handleCancel();
-      }
+      },
     });
   }
 
@@ -221,7 +219,6 @@ export class SalesSave implements OnInit {
     const url = this.route.parent?.snapshot.url.join('/');
     this.router.navigate(['/' + url + '/sales'], { relativeTo: this.route });
   }
-
 
   getSale(id: string) {
     this.salesService.saleGetById(id).subscribe({
@@ -244,9 +241,11 @@ export class SalesSave implements OnInit {
         });
 
         // Set selected client name for display
-        const client = this.clients().find(c => c.id === sale.clientId);
+        const client = this.clients().find((c) => c.id === sale.clientId);
         if (client) {
-          this.selectedClientName.set(`${client.name}${client.email ? ' (' + client.email + ')' : ''}`);
+          this.selectedClientName.set(
+            `${client.name}${client.email ? ' (' + client.email + ')' : ''}`,
+          );
         }
 
         // Populate details FormArray
@@ -254,7 +253,7 @@ export class SalesSave implements OnInit {
         detailsArray.clear();
         if (sale.details && Array.isArray(sale.details)) {
           for (const detail of sale.details) {
-            const product = this.products().find(p => p.id === detail.productId);
+            const product = this.products().find((p) => p.id === detail.productId);
             const productName = product?.name || detail.productName || '';
             const productCost = product ? Number(product.cost) : 0;
             const detailPrice = Number(detail.price) || 0;
@@ -294,7 +293,7 @@ export class SalesSave implements OnInit {
       },
       error: (err: any) => {
         console.error('Error al cargar la venta', err);
-      }
+      },
     });
   }
 
@@ -329,7 +328,10 @@ export class SalesSave implements OnInit {
       profitTotal += profit;
       costTotal += quantity * cost;
     }
-    this.formSales.patchValue({ salesTotal, profit: profitTotal, cost: costTotal }, { emitEvent: false });
+    this.formSales.patchValue(
+      { salesTotal, profit: profitTotal, cost: costTotal },
+      { emitEvent: false },
+    );
   }
 
   removeDetail(index: number) {
@@ -349,10 +351,12 @@ export class SalesSave implements OnInit {
       return;
     }
 
-    this.filteredClients.set(this.clients().filter(client =>
-      client.name?.toLowerCase().includes(term) ||
-      client.email?.toLowerCase().includes(term)
-    ));
+    this.filteredClients.set(
+      this.clients().filter(
+        (client) =>
+          client.name?.toLowerCase().includes(term) || client.email?.toLowerCase().includes(term),
+      ),
+    );
 
     // Clear the clientId value if they are just typing since no client is properly selected yet
     this.formSales.patchValue({ clientId: '' });
@@ -370,5 +374,4 @@ export class SalesSave implements OnInit {
     this.selectedClientName.set(name);
     this.showClientDropdown.set(false);
   }
-
 }
