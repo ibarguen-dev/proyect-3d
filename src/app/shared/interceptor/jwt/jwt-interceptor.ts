@@ -9,7 +9,8 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const trustedDomains = ['yessica-back.vercel.app', 'localhost:3002'];
   const url = new URL(req.url);
 
-  if (trustedDomains.some(domain => url.hostname.includes(domain))) {
+  // Usar url.host (incluye el puerto) en lugar de url.hostname (sin puerto)
+  if (token && trustedDomains.some(domain => url.host.includes(domain))) {
     const clone = req.clone({
       setHeaders: { Authorization: `Bearer ${token}` },
     });

@@ -1,1 +1,21 @@
-<p>sales works!</p>
+<div class="block">
+    <button
+        class="fixed bottom-24 right-5 w-14 h-14 bg-[#FF4500] text-white rounded-full shadow-lg hover:shadow-xl hover:bg-[#ff5722] active:scale-95 transition-all duration-200 z-[90] flex items-center justify-center"
+        (click)="openSaveSales()">
+        <span class="material-symbols-outlined text-3xl">add</span>
+    </button>
+    @if (listOfData() && listOfData().length > 0) {
+    <div class="flex justify-end pr-4 mb-2">
+        <button class="bg-red-500 text-white px-4 py-2 rounded-lg" (click)="deleteAllSalesService()">
+            Eliminar Todo
+        </button>
+    </div>
+    }
+    @for (sale of listOfData(); track sale.id) {
+    <app-card-ventas [sale]="sale" (edit)="openEditSale(sale.id)" (view)="openViewSale(sale.id)"
+        (delete)="deleteSale(sale.id)"></app-card-ventas>
+    } @empty {
+    <app-not-data [title]="'No hay ventas'" [description]="'No hay ventas registradas'"
+        [icon]="'sentiment_dissatisfied'"></app-not-data>
+    }
+</div>

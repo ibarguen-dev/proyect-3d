@@ -5,11 +5,12 @@ import { refreshtokenInterceptor } from 'shared/interceptor/refreshtoken/refresh
 import { jwtInterceptor } from 'shared/interceptor/jwt/jwt-interceptor';
 import { requestInterceptor } from 'shared/interceptor/request/request-interceptor';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { idInterceptor } from 'shared/interceptor/id/id-interceptor';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([refreshtokenInterceptor, jwtInterceptor, requestInterceptor]))
+    provideHttpClient(withInterceptors([refreshtokenInterceptor, jwtInterceptor, requestInterceptor, idInterceptor]))
   ]
 };
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import {
   ReactiveFormsModule,
   FormsModule,
@@ -20,14 +20,14 @@ import { CardComponent } from 'shared/components/card/card';
   styleUrl: './home.css',
 })
 export class Home implements OnInit {
-  worth!: number;
-  sale!: number;
-  product!: number;
-  profits!: number;
-  worthSave!: number;
-  saleSave!: number;
-  productSave!: number;
-  profitsSave!: number;
+  worth = signal<number>(0);
+  sale = signal<number>(0);
+  product = signal<number>(0);
+  profits = signal<number>(0);
+  worthSave = signal<number>(0);
+  saleSave = signal<number>(0);
+  productSave = signal<number>(0);
+  profitsSave = signal<number>(0);
   filterForm!: FormGroup;
   // clients!: IProduct;
   // products!: IProduct;
@@ -45,13 +45,13 @@ export class Home implements OnInit {
   }
 
   loader(): void {
-    // this.http.chartsFind().subscribe({
-    //   next: (response) => {
-    //     this.loaderGraphics(response);
-    //   },
-    //   complete: () => {},
-    //   error: () => {},
-    // });
+    this.http.chartsFind().subscribe({
+      next: (response) => {
+        this.loaderGraphics(response);
+      },
+      complete: () => { },
+      error: () => { },
+    });
   }
 
   inicializeForm(): FormGroup {
@@ -63,16 +63,14 @@ export class Home implements OnInit {
 
   filter(): void {
     if (this.filterForm.valid) {
-      // this.http.chartsFind(this.filterForm.value).subscribe({
-      //   next: (response) => {
-      //     this.worth = response.worth;
-      //     this.sale = response.sale;
-      //     this.product = response.product;
-      //     this.profits = response.profits;
-      //   },
-      //   complete: () => { },
-      //   error: () => { },
-      // });
+      this.http.chartsFilter(this.filterForm.value).subscribe({
+        next: (response) => {
+          this.worth.set(response.totalSalesAmount);
+          this.sale.set(response.totalSales);
+          this.product.set(response.totalProduct);
+          this.profits.set(response.totalProfit);
+        },
+      });
     }
   }
 
@@ -84,22 +82,22 @@ export class Home implements OnInit {
   }
 
   loaderGraphics(response: any): void {
-    this.worth = response.worth;
-    this.sale = response.sale;
-    this.product = response.product;
-    this.profits = response.profits;
+    this.worth.set(response.totalSalesAmount);
+    this.sale.set(response.totalSales);
+    this.product.set(response.totalProduct);
+    this.profits.set(response.totalProfit);
 
-    this.worthSave = response.worth;
-    this.saleSave = response.sale;
-    this.productSave = response.product;
-    this.profitsSave = response.profits;
+    this.worthSave.set(response.totalSalesAmount);
+    this.saleSave.set(response.totalSales);
+    this.productSave.set(response.totalProduct);
+    this.profitsSave.set(response.totalProfit);
   }
 
   loaderGraphicsSave(): void {
-    this.worth = this.worthSave;
-    this.sale = this.saleSave;
-    this.product = this.productSave;
-    this.profits = this.profitsSave;
+    this.worth.set(this.worthSave());
+    this.sale.set(this.saleSave());
+    this.product.set(this.productSave());
+    this.profits.set(this.profitsSave());
   }
 
   // Hclient(): void {

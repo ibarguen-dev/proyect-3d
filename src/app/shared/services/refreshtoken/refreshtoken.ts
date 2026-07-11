@@ -10,6 +10,6 @@ export class Refreshtoken {
     constructor(private AccountHttp: HttpClient) { }
 
     refreshToken(data: any): Observable<any> {
-        return this.AccountHttp.post(`${this.baseUrl}auth/refresh-token`, data);
+        return this.AccountHttp.post(`${this.baseUrl}user/refresh-token`, data);
     }
 }

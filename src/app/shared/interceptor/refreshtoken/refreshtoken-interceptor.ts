@@ -22,11 +22,13 @@ export const refreshtokenInterceptor: HttpInterceptorFn = (req, next) => {
           if (
             req.url.startsWith(environment.apiUrl) &&
             !req.url.includes('auth/refresh-token') &&
+            !req.url.includes('user/refresh-token') &&
             !req.url.includes('user/login') &&
             cookie.getCookie('user')
           ) {
             const data = {
-              user: cookie.getCookie('user')
+              user: cookie.getCookie('user'),
+              id: cookie.getCookie('id')
             };
 
             refreshtoken.refreshToken(data).subscribe({

@@ -1,10 +1,19 @@
 import { Routes } from '@angular/router';
 import { tokenGuard } from 'shared/guard/token/token-guard';
+import { rolGuard } from 'shared/guard/rol/rol-guard';
 
 export const routes: Routes = [
     {
         path: '',
-        loadComponent: () => import('./features/login/components/login/login').then((m) => m.Login)
+        loadComponent: () => import('./features/auth/components/login/login').then((m) => m.Login)
+    },
+    {
+        path: 'recover-password',
+        loadComponent: () => import('./features/auth/components/recover-password/recover-password').then((m) => m.RecoverPassword)
+    },
+    {
+        path: 'change-password',
+        loadComponent: () => import('./features/auth/components/change-password/change-password').then((m) => m.ChangePassword)
     },
     {
         path: 'home',
@@ -40,27 +49,27 @@ export const routes: Routes = [
                         (m) => m.Client
                     ),
             },
-            //   {
-            //     path: 'clients-save',
-            //     loadComponent: () =>
-            //       import('./features/client/components/client-modal/client-modal.component').then(
-            //         (m) => m.ClientModalComponent
-            //       ),
-            //   },
-            //   {
-            //     path: 'clients-edit/:id',
-            //     loadComponent: () =>
-            //       import('./features/client/components/client-modal/client-modal.component').then(
-            //         (m) => m.ClientModalComponent
-            //       ),
-            //   },
-            //   {
-            //     path: 'clients-view/:id',
-            //     loadComponent: () =>
-            //       import('./features/client/components/client-modal/client-modal.component').then(
-            //         (m) => m.ClientModalComponent
-            //       ),
-            //   },
+            {
+                path: 'clients-save',
+                loadComponent: () =>
+                    import('./features/client/components/client-save/client-save').then(
+                        (m) => m.ClientSave
+                    ),
+            },
+            {
+                path: 'clients-edit/:id',
+                loadComponent: () =>
+                    import('./features/client/components/client-save/client-save').then(
+                        (m) => m.ClientSave
+                    ),
+            },
+            {
+                path: 'clients-view/:id',
+                loadComponent: () =>
+                    import('./features/client/components/client-save/client-save').then(
+                        (m) => m.ClientSave
+                    ),
+            },
             {
                 path: 'inventory-save',
                 loadComponent: () =>
@@ -89,27 +98,35 @@ export const routes: Routes = [
                         (m) => m.Sales
                     ),
             },
-            //   {
-            //     path: 'sales-save',
-            //     loadComponent: () =>
-            //       import('./features/sales/components/save-sales/save-sales.component').then(
-            //         (m) => m.SaveSalesComponent
-            //       ),
-            //   },
-            //   {
-            //     path: 'sales-edit/:id',
-            //     loadComponent: () =>
-            //       import('./features/sales/components/save-sales/save-sales.component').then(
-            //         (m) => m.SaveSalesComponent
-            //       ),
-            //   },
-            //   {
-            //     path: 'sales-view/:id',
-            //     loadComponent: () =>
-            //       import('./features/sales/components/save-sales/save-sales.component').then(
-            //         (m) => m.SaveSalesComponent
-            //       ),
-            //   }
+            {
+                path: 'sales-save',
+                loadComponent: () =>
+                    import('./features/sales/components/sales-save/sales-save').then(
+                        (m) => m.SalesSave
+                    ),
+            },
+            {
+                path: 'sales-edit/:id',
+                loadComponent: () =>
+                    import('./features/sales/components/sales-save/sales-save').then(
+                        (m) => m.SalesSave
+                    ),
+            },
+            {
+                path: 'sales-view/:id',
+                loadComponent: () =>
+                    import('./features/sales/components/sales-save/sales-save').then(
+                        (m) => m.SalesSave
+                    ),
+            },
+            {
+                path: 'administration',
+                //canActivate: [rolGuard(['administradores'])],
+                loadComponent: () =>
+                    import('./features/administration/components/administration/administration').then(
+                        (m) => m.Administration
+                    ),
+            }
 
         ],
     }
