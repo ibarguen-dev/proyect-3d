@@ -28,6 +28,9 @@ import { LocalStoreService } from 'shared/services/localstore/localstore.service
 export class SalesSave implements OnInit {
   formSales!: UntypedFormGroup;
   products = signal<inventory[]>([]);
+  filteredProducts = signal<inventory[]>([]);
+  showProductDropdown = signal(false);
+  productSearchTerm = signal('');
   clients = signal<any[]>([]);
   filteredClients = signal<any[]>([]);
   showClientDropdown = signal(false);
@@ -88,6 +91,7 @@ export class SalesSave implements OnInit {
     const products: any[] = JSON.parse(this.localStore.getLocalStorage('products') || '[]');
     if (products.length > 0) {
       this.products.set(products);
+      this.filteredProducts.set(products);
 
       return;
     }
@@ -96,6 +100,7 @@ export class SalesSave implements OnInit {
       next: (response: inventory[]) => {
         console.log('respuesta', response);
         this.products.set(response);
+        this.filteredProducts.set(response);
       },
     });
   }
@@ -156,14 +161,12 @@ export class SalesSave implements OnInit {
         this.isSpinning.set(false);
         this.handleCancel();
         this.localStore.deleteLocalStorage('sales');
+        this.localStore.deleteLocalStorage('products');
       },
     });
   }
 
-  addProductToCart(event: Event) {
-    const selectElement = event.target as HTMLSelectElement;
-    const productId = selectElement.value;
-    console.log(productId);
+  addProductById(productId: string) {
     if (!productId) return;
 
     const product = this.products().find((p) => p.id === productId);
@@ -203,9 +206,35 @@ export class SalesSave implements OnInit {
       this.detailsFormArray.push(detailForm);
     }
 
-    selectElement.value = '';
     this.calculateGrandTotal();
     this.details.set([...this.detailsFormArray.controls]);
+  }
+
+  onProductSearch(event: Event) {
+    const term = (event.target as HTMLInputElement).value.toLowerCase();
+    this.productSearchTerm.set((event.target as HTMLInputElement).value);
+
+    if (!term) {
+      this.filteredProducts.set(this.products());
+      return;
+    }
+
+    this.filteredProducts.set(
+      this.products().filter((product) => product.name?.toLowerCase().includes(term)),
+    );
+  }
+
+  hideProductDropdownDelayed() {
+    setTimeout(() => {
+      this.showProductDropdown.set(false);
+    }, 200);
+  }
+
+  selectProduct(product: inventory) {
+    this.addProductById(product.id);
+    this.productSearchTerm.set('');
+    this.filteredProducts.set(this.products());
+    this.showProductDropdown.set(false);
   }
 
   saveForm(data: any) {
@@ -217,6 +246,7 @@ export class SalesSave implements OnInit {
       },
       complete: () => {
         this.localStore.deleteLocalStorage('sales');
+        this.localStore.deleteLocalStorage('products');
         this.isSpinning.set(false);
         this.handleCancel();
       },

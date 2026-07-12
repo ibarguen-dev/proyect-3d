@@ -9,11 +9,10 @@ export const idInterceptor: HttpInterceptorFn = (req, next) => {
   const url = new URL(req.url);
 
   // Usar url.host (incluye el puerto) en lugar de url.hostname (sin puerto)
-  if (id && trustedDomains.some(domain => url.host.includes(domain))) {
+  if (id && trustedDomains.some((domain) => url.host.includes(domain))) {
     const clone = req.clone({
-      setHeaders: { 'userId': `${id}` },
+      setHeaders: { userId: `${id}` },
     });
-    console.log(clone)
     return next(clone);
   }
   return next(req);

@@ -39,6 +39,7 @@ export class Inventory implements OnInit {
 
   localSearch() {
     const cached = JSON.parse(this.localStore.getLocalStorage('inventory') || '[]');
+    console.log(cached);
     if (cached.length > 0) {
       this.originalData.set(cached);
     } else {

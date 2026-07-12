@@ -23,11 +23,12 @@ export class Sales implements OnInit {
     private localStore: LocalStoreService,
   ) {}
   ngOnInit(): void {
-    this.localSearch();
+    this.loadProducts();
   }
 
   localSearch() {
     const cached = JSON.parse(this.localStore.getLocalStorage('sales') || '[]');
+    console.log(cached);
     if (cached.length > 0) {
       this.listOfData.set(cached);
     } else {
