@@ -15,6 +15,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
     const clone = req.clone({
       setHeaders: { Authorization: `Bearer ${token}` },
     });
+    console.log("clone", clone)
     return next(clone);
   }
   return next(req);
