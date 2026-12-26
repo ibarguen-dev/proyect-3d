@@ -1,0 +1,42 @@
+import { Component } from '@angular/core';
+import { FormGroup, ReactiveFormsModule, UntypedFormBuilder, Validators } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { RecoverPasswordS } from '../../service/recover-password/recover-password-s';
+import { Notification } from 'shared/services/notification/notification';
+@Component({
+  selector: 'app-recover-password',
+  imports: [ReactiveFormsModule, RouterModule],
+  templateUrl: './recover-password.html',
+  styleUrl: './recover-password.css',
+})
+export class RecoverPassword {
+  year = new Date().getFullYear();
+  loginForm!: FormGroup;
+  constructor(
+    private fb: UntypedFormBuilder,
+    private recoverPassword: RecoverPasswordS,
+    private notification: Notification
+  ) { }
+  ngOnInit(): void {
+    this.formLogininitialize();
+  }
+
+  formLogininitialize(): FormGroup {
+    return (this.loginForm = this.fb.group({
+      email: [null, Validators.required],
+    }));
+  }
+
+  validForm() {
+    if (this.loginForm.valid) {
+      this.recoverPassword.recoverPassword(this.loginForm.value).subscribe({
+        next: (response: any) => {
+          this.notification.successnotication('exito', response.message);
+        },
+        error: () => {
+          this.notification.errornotication('error', 'Error al recuperar la contraseña');
+        }
+      });
+    }
+  }
+}

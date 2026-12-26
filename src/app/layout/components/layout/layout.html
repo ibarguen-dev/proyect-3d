@@ -1,0 +1,54 @@
+<!-- Navbar -->
+<nav class="bg-white border-b border-gray-200 px-4 sm:px-6 py-3 flex items-center justify-between font-sans sticky top-0 z-50">
+
+  <!-- Left Side: Logo & Brand -->
+  <div class="flex items-center gap-2 sm:gap-4">
+    <!-- Logo Icon -->
+    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-[#FF6B00] rounded-lg sm:rounded-xl flex items-center justify-center text-white shadow-sm">
+      <span class="material-symbols-outlined text-lg sm:text-2xl">bar_chart</span>
+    </div>
+    <!-- Brand Text -->
+    <span class="text-lg sm:text-2xl font-bold text-gray-800 tracking-tight">Coppola</span>
+  </div>
+
+  <!-- Center: Navigation Links - Mobile Menu Button -->
+  <div class="flex items-center gap-1">
+
+    @for (ruta of rutas; track $index) {
+    <a routerLink="{{ruta.url}}" routerLinkActive="text-[#FF6B00] bg-orange-50"
+      class="hidden md:flex items-center gap-2 px-3 lg:px-4 py-2 rounded-lg text-gray-500 hover:text-[#FF6B00] hover:bg-orange-50 font-medium transition-all duration-200 group">
+      <span class="material-symbols-outlined text-lg lg:text-xl group-hover:scale-110 transition-transform">{{ruta.icon}}</span>
+      <span class="hidden lg:inline">{{ruta.name}}</span>
+    </a>
+    }
+  </div>
+
+  <!-- Right Side: User Profile -->
+  <div class="flex items-center gap-2 sm:gap-3">
+    <!-- User Profile -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div
+        class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#1F4B3F] text-white flex items-center justify-center font-bold text-sm sm:text-lg shadow-sm">
+        {{logo}}
+      </div>
+      <div class="hidden sm:block leading-tight">
+        <div class="font-bold text-gray-900 text-xs sm:text-sm">{{name}}</div>
+        <button (click)="close()"
+          class="text-[10px] sm:text-xs text-gray-400 hover:text-red-500 transition-colors font-medium flex items-center gap-1">
+          Cerrar sesión
+        </button>
+      </div>
+      <!-- Mobile Logout -->
+      <button (click)="close()" class="sm:hidden ml-1 text-gray-400 hover:text-red-500 p-1">
+        <span class="material-symbols-outlined">logout</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content Area -->
+<div class="min-h-[calc(100vh-88px)] bg-[#F8F9FA] p-4 sm:p-6 lg:p-8">
+  <div class="max-w-7xl mx-auto">
+    <router-outlet></router-outlet>
+  </div>
+</div>

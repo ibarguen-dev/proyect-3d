@@ -1,0 +1,70 @@
+<main>
+    <div class="mx-auto max-w-screen-2xl p-3 sm:p-4 md:p-6 lg:p-10 bg-gray-50 min-h-screen">
+        <!-- Header Section -->
+        <div class="mb-4 sm:mb-6 lg:mb-8">
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 mb-1 sm:mb-2">Dashboard</h1>
+            <p class="text-sm sm:text-base text-gray-600">Resumen general de tu negocio</p>
+        </div>
+
+        <!-- Filtros Section -->
+        <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 mb-4 sm:mb-6 lg:mb-8">
+            <h2 class="text-base sm:text-xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center gap-2">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-orange-500" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
+                    </path>
+                </svg>
+                Filtros de Fecha
+            </h2>
+
+            <form [formGroup]="filterForm"
+                class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 items-stretch sm:items-end">
+                <div class="flex-1 min-w-[140px]">
+                    <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Fecha Inicio</label>
+                    <input type="text" formControlName="startDate" type="date"
+                        class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF6B00] focus:ring-4 focus:ring-[#FF6B00]/10 outline-none transition-all text-gray-800 placeholder-gray-400 bg-white shadow-sm">
+
+                </div>
+
+                <div class="flex-1 min-w-[140px]">
+                    <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Fecha Fin</label>
+                    <input type="text" formControlName="endDate" type="date"
+                        class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF6B00] focus:ring-4 focus:ring-[#FF6B00]/10 outline-none transition-all text-gray-800 placeholder-gray-400 bg-white shadow-sm">
+
+                </div>
+
+                <button
+                    class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2"
+                    [disabled]="this.filterForm.invalid" (click)="filter()">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
+                        </path>
+                    </svg>
+                    <span class="hidden sm:inline">Filtrar</span>
+                </button>
+
+                <button
+                    class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2"
+                    (click)="clean()">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                        </path>
+                    </svg>
+                    <span class="hidden sm:inline">Limpiar</span>
+                </button>
+            </form>
+        </div>
+        <!-- Cards Section -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+            <app-card icon="payments" subtitle="Ganacias" price="{{profits()}}"></app-card>
+            <app-card icon="calculate" subtitle="Capital" price="{{worth()}}"></app-card>
+            <app-card icon="shopping_bag" subtitle="Ventas" number="{{sale()}}"></app-card>
+            <app-card icon="box" subtitle="Productos" number="{{product()}}"></app-card>
+        </div>
+    </div>
+
+    <div></div>
+</main>
